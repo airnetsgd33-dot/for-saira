@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+        h2 { color: #d63031; }
+        input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            border: 2px solid #ff7675;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+        button {
+            background-color: #d63031;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #e84393; }
+        .hidden { display: none; }
+        
+        /* Heart Rain Animation */
+        .heart-emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fall 3s linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Picture Styling */
+        .couple-pic {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: Name Input -->
+    <div id="page1" class="card">
+        <h2>What's your name?</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name here...">
+        <br>
+        <button onclick="checkName()">Next</button>
+    </div>
+
+    <!-- PAGE 2: The Proposal -->
+    <div id="page2" class="card hidden">
+        <h2 id="proposalText">Will you marry me?</h2>
+        <!-- Aapne sirf Yes ka option manga tha, to ye raha button -->
+        <button onclick="startHearts()">Yes! ❤️</button>
+    </div>
+
+    <!-- PAGE 3: Final Photo Page -->
+    <div id="page3" class="card hidden">
+        <h2>I Love You Forever! 💖</h2>
+        <!-- Yahan aapki picture aayegi -->
+        <img src="our-photo.jpg" alt="Our Beautiful Memory" class="couple-pic">
+        <br>
+        <p>Hamesha mere sath rehna! 💍</p>
+    </div>
+
+    <script>
+        // Page 1 se Page 2 par jaane ke liye
+        function checkName() {
+            var name = document.getElementById("nameInput").value.trim();
+            if(name.toLowerCase() === "saira") {
+                document.getElementById("page1").classList.add("hidden");
+                document.getElementById("page2").classList.remove("hidden");
+                document.getElementById("proposalText").innerText = "Saira, Will you marry me? 💍";
+            } else if(name === "") {
+                alert("Please enter a name!");
+            } else {
+                alert("Oops! Yeh page sirf Saira ke liye hai! 😉");
+            }
+        }
+
+        // Yes click hone par hearts barasna aur 4 seconds baad pic page par jaana
+        function startHearts() {
+            // Heart animation create karna
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerText = '❤️';
+                    heart.classList.add('heart-emoji');
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's'; 
+                    document.body.appendChild(heart);
+                    
+                    // Kuch der baad elements delete karna taake browser hang na ho
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 50);
+            }
+
+            // 4 seconds tak heart rain hogi, phir automatically photo wala page aa jayega
+            setTimeout(() => {
+                document.getElementById("page2").classList.add("hidden");
+                document.getElementById("page3").classList.remove("hidden");
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
